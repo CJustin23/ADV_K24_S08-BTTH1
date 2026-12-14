@@ -45,10 +45,10 @@ Mỗi lượt agent nhắn một dòng. Cột 2 chép nguyên văn câu hỏi c�
 
 ## 3. Duyệt spec
 
-- Tên tệp spec: ...
-- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): ...
-- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): ...
-- `node check.mjs spec <tệp spec>` sau khi sửa: ...
+- Tên tệp spec: `docs/specs/task-search-filter.md`
+- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): `Kết quả: 6/7 mục đạt.` (chưa đạt mục kiểm lệnh cho tiêu chí 30 `git status --short data/`).
+- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): Tự sửa tay (AI-0): (1) thêm dòng đầu ghi ngày, người viết, người duyệt, trạng thái và yêu cầu gốc của chị Linh; (2) bổ sung tiêu chí 17 (`assignee_id=1&due_from=2026-12-08&due_to=2026-12-14` → `200 []`) để kiểm rõ việc `#4` của chị Linh có `due_date: null` bị loại khỏi tuần họp; (3) gộp kiểm tra `git status --short data/` vào cùng tiêu chí 30 với `npm run check` để đạt chuẩn lệnh kiểm. Đã đếm tay đối chiếu toàn bộ 30 tiêu chí với `data/tasks.json` và đối chiếu từng ý với `starter/requester-notes.md`.
+- `node check.mjs spec <tệp spec>` sau khi sửa: `Kết quả: 7/7 mục đạt.` (30 tiêu chí, đủ 7/7 loại trường hợp biên).
 
 ## 4. Lập plan
 
