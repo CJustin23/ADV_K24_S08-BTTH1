@@ -52,13 +52,13 @@ Mỗi lượt agent nhắn một dòng. Cột 2 chép nguyên văn câu hỏi c�
 
 ## 4. Lập plan
 
-- Tên tệp plan: ...
-- `node check.mjs plan <tệp plan>`: ...
-- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): ...
+- Tên tệp plan: `docs/plans/task-search-filter.md`
+- `node check.mjs plan <tệp plan>`: Lần đầu (bản agent viết): `Kết quả: 6/7 mục đạt.` (Task 8 ghi "kiểm tra toàn bộ dự án" bị gắn cờ làm/kiểm cả tính năng). Sau khi tự sửa tay: `Kết quả: 7/7 mục đạt.` (8 task, phủ 28/28 tiêu chí truy vấn của spec).
+- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): Agent chia 8 task rất nhỏ (mỗi task chạm đúng 1 tệp, phủ 28/28 tiêu chí, không dán sẵn thân hàm, mọi dòng `Expected:` đều so được). Khi đọc phát hiện 2 điểm cần sửa và đã tự sửa tay (AI-0): (1) đổi tên Task 8 từ "...kiểm tra toàn bộ dự án" thành "...chạy kiểm hồi quy" để đúng phạm vi task và đạt `check.mjs plan`; (2) bổ sung bước "Dừng để người giao việc đọc diff (không `git commit` theo `AGENTS.md`)" vào cuối cả 8 task vì bản agent viết ban đầu chưa nhắc rõ quy ước này.
 
 ## 5. Số liệu
 
 | Phần | Lượt gửi cho agent | Lần từ chối xin quyền | Agent có sửa src/ hay test/ không |
 |---|---|---|---|
-| Brainstorm | ... | ... | ... |
-| Plan | ... | ... | ... |
+| Brainstorm | 16 | 0 | Không |
+| Plan | 1 | 0 | Không |
